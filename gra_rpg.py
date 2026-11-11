@@ -1,3 +1,4 @@
+import random
 def obecnosc(ekwipunek):
     while True:
         eq = input("Sprawdz czy taki przedmiot jest: ").lower().strip()
@@ -17,18 +18,26 @@ def dodaj_przedmiot(ekwipunek):
             break
 
         suma = 0
-        for nazwa, ilosc in ekwipunek.items():
+        for nazwa, dane in ekwipunek.items():
             if nazwa != "zloto":
-                suma += ilosc
+                suma += dane["ilosc"]
 
         if eq != "zloto" and suma >= 20:
             print("Ekwipunek jest pełny (limit 20 przedmiotów bez zlota).")
             continue
 
         elif eq in ekwipunek:
-            ekwipunek[eq] += 1
+            ekwipunek[eq]["ilosc"] += 1
         else:
-            ekwipunek[eq] = 1
+            waga = round(random.uniform(0.5, 5.0), 1)  
+            wartosc = random.randint(5, 50)   
+
+            ekwipunek[eq] = {
+                "ilosc": 1,
+                "waga": waga,
+                "wartosc": wartosc
+            }
+            print(f"Dodano {eq} (waga: {waga}, wartość: {wartosc}).")
 
 def uzyj_przedmiot(ekwipunek):
     while True:
@@ -37,17 +46,17 @@ def uzyj_przedmiot(ekwipunek):
         if eq == "koniec":
             break
         elif eq in ekwipunek:
-            ekwipunek[eq] -= 1
-            if ekwipunek[eq] <= 0:
+            ekwipunek[eq]["ilosc"] -= 1
+            if ekwipunek[eq]["ilosc"] <= 0:
                 del ekwipunek[eq]
                 print(f"Użyto {eq}")
         else:
             print("Nie masz takiego przedmiotu w ekwipunku.")
 def start():
     ekwipunek = {
-        "miecz": 1,
-        "mikstura": 3,
-        "zloto": 50
+        "miecz": {"ilosc": 1, "waga": 5.0, "wartosc": 20},
+        "mikstura": {"ilosc": 3, "waga": 0.5, "wartosc": 5},
+        "zloto": {"ilosc": 50, "waga": 0.0, "wartosc": 1}
     }
 
     while True:
