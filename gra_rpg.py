@@ -12,7 +12,9 @@ def obecnosc(ekwipunek):
 
 def dodaj_przedmiot(ekwipunek):
     while True:
+        koszt_zlota = random.randint(5, 10)
         eq = input("Podaj przedmiot do dodania: ").lower().strip()
+        
 
         if eq == "koniec":
             break
@@ -27,20 +29,27 @@ def dodaj_przedmiot(ekwipunek):
             continue
 
         elif eq in ekwipunek:
+            cena = ekwipunek[eq]["wartosc"]
             ekwipunek[eq]["ilosc"] += 1
+            ekwipunek["zloto"]["ilosc"] -= ekwipunek[eq]["wartosc"]
+            print(f"Kupiono kolejny {eq} (masz teraz: {ekwipunek[eq]['ilosc']} szt.). Stracono {cena} złota.")
         else:
             waga = round(random.uniform(0.5, 5.0), 1)  
             wartosc = random.randint(5, 50)   
+            ekwipunek["zloto"]["ilosc"] -= koszt_zlota
+            print(f"Kupiono {eq}. Stracono {koszt_zlota} złota.")
 
             ekwipunek[eq] = {
                 "ilosc": 1,
                 "waga": waga,
                 "wartosc": wartosc
             }
-            print(f"Dodano {eq} (waga: {waga}, wartość: {wartosc}).")
+            print(f"Dodano {eq} (waga: {waga}, wartość: {koszt_zlota}).")
+            
 
 def uzyj_przedmiot(ekwipunek):
     while True:
+        
         eq = input("Podaj przedmiot do użycia:\n(żeby wyjść napisz koniec)\n").lower().strip()
 
         if eq == "koniec":
