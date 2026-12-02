@@ -1,4 +1,9 @@
 import random
+def zapisz_log(tekst):
+    with open("log.txt", "a") as f:
+        f.write(tekst + "\n")
+
+        
 def obecnosc(ekwipunek):
     while True:
         eq = input("Sprawdz czy taki przedmiot jest: ").lower().strip()
@@ -6,8 +11,9 @@ def obecnosc(ekwipunek):
             break
         elif eq in ekwipunek:
             print(f"Przedmiot '{eq}' jest w ekwipunku.")
+            zapisz_log(f"Uzytkownik sprawdzil czy jest przedmiot: {eq}")
         else:
-            print("Nie masz takiego przedmiotu w ekwipunku.")    
+            print("Nie masz takiego przedmiotu w ekwipunku.") 
 
 
 def dodaj_przedmiot(ekwipunek):
@@ -45,6 +51,7 @@ def dodaj_przedmiot(ekwipunek):
                 "wartosc": wartosc
             }
             print(f"Dodano {eq} (waga: {waga}, wartość: {koszt_zlota}).")
+            zapisz_log(f"Uzytkownik dodal przedmiot: {eq}")
             
 
 def uzyj_przedmiot(ekwipunek):
@@ -59,6 +66,7 @@ def uzyj_przedmiot(ekwipunek):
             if ekwipunek[eq]["ilosc"] <= 0:
                 del ekwipunek[eq]
                 print(f"Użyto {eq}")
+                zapisz_log(f"Uzytkownik uzyl przedmiotu: {eq}")
         else:
             print("Nie masz takiego przedmiotu w ekwipunku.")
 def start():
@@ -67,6 +75,7 @@ def start():
         "mikstura": {"ilosc": 3, "waga": 0.5, "wartosc": 5},
         "zloto": {"ilosc": 50, "waga": 0.0, "wartosc": 1}
     }
+    zapisz_log(f"Uzytkownik wyswietlil ekwipunek: {ekwipunek}")
 
     while True:
         wybor = int(input(
@@ -91,5 +100,6 @@ def start():
             obecnosc(ekwipunek)
 
         elif wybor == 5:
+            zapisz_log(f"Uzytkownik wyszedl")
             break
 start()
