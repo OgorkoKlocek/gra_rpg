@@ -1,4 +1,11 @@
 import random
+import json
+
+def zapisz_ekwipunek(ekwipunek):
+  with open("ekwipunek.json", "w", encoding="utf-8") as ekwi:
+    json.dump(ekwipunek, ekwi, ensure_ascii=False)
+
+
 def zapisz_log(tekst):
     with open("log.txt", "a") as f:
         f.write(tekst + "\n")
@@ -39,12 +46,12 @@ def dodaj_przedmiot(ekwipunek):
             ekwipunek[eq]["ilosc"] += 1
             ekwipunek["zloto"]["ilosc"] -= ekwipunek[eq]["wartosc"]
             print(f"Kupiono kolejny {eq} (masz teraz: {ekwipunek[eq]['ilosc']} szt.). Stracono {cena} złota.")
+            zapisz_ekwipunek(ekwipunek)
         else:
             waga = round(random.uniform(0.5, 5.0), 1)  
             wartosc = random.randint(5, 50)   
             ekwipunek["zloto"]["ilosc"] -= koszt_zlota
             print(f"Kupiono {eq}. Stracono {koszt_zlota} złota.")
-
             ekwipunek[eq] = {
                 "ilosc": 1,
                 "waga": waga,
@@ -52,6 +59,7 @@ def dodaj_przedmiot(ekwipunek):
             }
             print(f"Dodano {eq} (waga: {waga}, wartość: {koszt_zlota}).")
             zapisz_log(f"Uzytkownik dodal przedmiot: {eq}")
+            zapisz_ekwipunek(ekwipunek)
             
 
 def uzyj_przedmiot(ekwipunek):
@@ -70,11 +78,8 @@ def uzyj_przedmiot(ekwipunek):
         else:
             print("Nie masz takiego przedmiotu w ekwipunku.")
 def start():
-    ekwipunek = {
-        "miecz": {"ilosc": 1, "waga": 5.0, "wartosc": 20},
-        "mikstura": {"ilosc": 3, "waga": 0.5, "wartosc": 5},
-        "zloto": {"ilosc": 50, "waga": 0.0, "wartosc": 1}
-    }
+    with open("ekwipunek.json", "r") as ekwi:
+        ekwipunek = json.load(ekwi)
     zapisz_log(f"Uzytkownik wyswietlil ekwipunek: {ekwipunek}")
 
     while True:

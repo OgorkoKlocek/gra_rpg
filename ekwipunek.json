@@ -1,0 +1,17 @@
+{
+    "miecz": {
+        "ilosc": 1,
+        "waga": 5.0,
+        "wartosc": 20
+    },
+    "mikstura": {
+        "ilosc": 3,
+        "waga": 0.5,
+        "wartosc": 5
+    },
+    "zloto": {
+        "ilosc": 39,
+        "waga": 0.0,
+        "wartosc": 1
+    }
+}
